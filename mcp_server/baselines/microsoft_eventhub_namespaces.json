@@ -1,0 +1,62 @@
+{
+  "resource_type": "Microsoft.EventHub/namespaces",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/event-hubs-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Deploy private endpoints for all Azure resources that support the Private Link feature, to establish a private access point for the resources. Reference:Allow access to Azure Event Hubs namespaces via private endpoints"
+    },
+    {
+      "id": "DP-4",
+      "category": "Data Protection",
+      "title": "Use minimum TLS 1.2",
+      "severity": "High",
+      "recommendation": "Set minimum_tls_version = 1.2",
+      "check_properties": [
+        {
+          "property": "minimum_tls_version",
+          "expected": "1.2",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Data at-rest encryption using platform keys is supported, any customer content at rest is encrypted with these Microsoft managed keys.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Configure customer-managed keys for encrypting Azure Event Hubs data at rest"
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity",
+      "severity": "Medium",
+      "recommendation": "Enable system-assigned managed identity and use Azure RBAC",
+      "check_properties": [],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Configuration Guidance: Use Azure Active Directory (Azure AD) as the default authentication method to control your data plane access. Reference:Authenticate a managed identity with Azure Active Directory to access Event Hubs Resources"
+    },
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Enable diagnostic logging",
+      "severity": "Medium",
+      "recommendation": "Enable diagnostic settings for the Event Hub namespace",
+      "check_properties": [],
+      "description": "Description: Service produces resource logs that can provide enhanced service-specific metrics and logging. The customer can configure these resource logs and send them to their own data sink like a storage account or log analytics workspace.Learn more. Configuration Guidance: Enable resource logs for the service. For example, Key Vault supports additional resource logs for actions that get a secret from a key vault or and Azure SQL has resource logs that track requests to a database. The content of resource logs varies by the Azure service and resource type. Reference:Monitoring data from Azure Event Hubs"
+    },
+    {
+      "id": "NS-3",
+      "category": "Network Security",
+      "title": "Use private endpoints",
+      "severity": "High",
+      "recommendation": "Configure private endpoints for the namespace",
+      "check_properties": []
+    }
+  ]
+}

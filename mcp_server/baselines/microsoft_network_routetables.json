@@ -1,0 +1,22 @@
+{
+  "resource_type": "Microsoft.Network/routeTables",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Force traffic through firewall",
+      "severity": "Medium",
+      "recommendation": "Configure UDRs to route traffic through Azure Firewall or NVA for inspection.",
+      "check_properties": []
+    },
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable BGP route propagation when needed",
+      "severity": "Medium",
+      "recommendation": "Set disable_bgp_route_propagation = true to prevent unintended route leaks in hub-spoke topologies.",
+      "check_properties": []
+    }
+  ]
+}

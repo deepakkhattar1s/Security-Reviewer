@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.Sql/servers/elasticPools",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "DP-1",
+      "category": "Data Protection",
+      "title": "Use zone-redundant configuration",
+      "severity": "Medium",
+      "recommendation": "Enable zone redundancy for high availability.",
+      "check_properties": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "resource_type": "Microsoft.ContainerService/managedClusters",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-kubernetes-service-aks-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Use private cluster",
+      "severity": "High",
+      "recommendation": "Set private_cluster_enabled = true",
+      "check_properties": [
+        {
+          "property": "private_cluster_enabled",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Deploy private endpoints for all Azure resources that support the Private Link feature, to establish a private access point for the resources. Reference:Create a private Azure Kubernetes Service cluster"
+    },
+    {
+      "id": "NS-3",
+      "category": "Network Security",
+      "title": "Use Azure network policy",
+      "severity": "Medium",
+      "recommendation": "Set network_profile.network_policy = azure or calico",
+      "check_properties": [
+        {
+          "property": "network_profile.network_policy",
+          "expected": "azure",
+          "check_type": "exists"
+        }
+      ]
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Enable Azure AD RBAC",
+      "severity": "High",
+      "recommendation": "Enable azure_active_directory_role_based_access_control",
+      "check_properties": [],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Configuration Guidance: Use Azure Active Directory (Azure AD) as the default authentication method to control your data plane access. Reference:AKS-managed Azure Active Directory Integration"
+    },
+    {
+      "id": "PA-7",
+      "category": "Privileged Access",
+      "title": "Disable local accounts",
+      "severity": "High",
+      "recommendation": "Set local_account_disabled = true",
+      "check_properties": [
+        {
+          "property": "local_account_disabled",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Azure Role-Based Access Control (Azure RBAC) can be used to managed access to service's data plane actions.Learn more. Configuration Guidance: Use Azure role-based access control (Azure RBAC) to manage Azure resource access through built-in role assignments. Azure RBAC roles can be assigned to users, groups, service principals, and managed identities. Reference:Use Azure RBAC for Kubernetes Authorization"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "resource_type": "Microsoft.Web/sites",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/app-service-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "Medium",
+      "recommendation": "Set public_network_access_enabled = false for non-public apps",
+      "check_properties": [],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Use private endpoints for your Azure Web Apps to allow clients located in your private network to securely access the apps over Private Link. The private endpoint uses an IP address from your Azure VNet address space. Network traffic between a client on your private network and the Web App traverses over the VNet and a Private Link on the Microsoft backbone network, eliminating exposure from the public Internet. Note: Private Endpoint is only used for incoming flows to your Web App. Outgoing flows won't use this Private Endpoint. You can inject outgoing flows to your network in a different subnet through the VNet integration feature.\nThe use of private endpoints for services on the receiving end of App Service traffic avoids SNAT from happening and provides a stable outbound IP range."
+    },
+    {
+      "id": "DP-3",
+      "category": "Data Protection",
+      "title": "Enforce HTTPS only",
+      "severity": "High",
+      "recommendation": "Set https_only = true",
+      "check_properties": [
+        {
+          "property": "https_only",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service supports data in-transit encryption for data plane.Learn more. Configuration Guidance: Use and enforce the default minimum version of TLS v1.2, configured in TLS/SSL settings, for encrypting all information in transit. Also ensure that all HTTP connection requests are redirected to HTTPS. Reference:Add a TLS/SSL certificate in Azure App Service"
+    },
+    {
+      "id": "DP-4",
+      "category": "Data Protection",
+      "title": "Use minimum TLS 1.2",
+      "severity": "High",
+      "recommendation": "Set site_config.minimum_tls_version = 1.2",
+      "check_properties": [
+        {
+          "property": "site_config.minimum_tls_version",
+          "expected": "1.2",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Data at-rest encryption using platform keys is supported, any customer content at rest is encrypted with these Microsoft managed keys.Learn more. Feature notes: Web site content in an App Service app, such as files, are stored in Azure Storage, which automatically encrypts the content at rest. Choose to store application secrets in Key Vault and retrieve them at runtime. Customer supplied secrets are encrypted at rest while stored in App Service configuration databases."
+    },
+    {
+      "id": "IM-4",
+      "category": "Identity Management",
+      "title": "Use managed identity",
+      "severity": "Medium",
+      "recommendation": "Enable system-assigned or user-assigned managed identity",
+      "check_properties": []
+    }
+  ]
+}

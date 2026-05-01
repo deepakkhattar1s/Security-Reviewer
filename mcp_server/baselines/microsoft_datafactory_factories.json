@@ -1,0 +1,76 @@
+{
+  "resource_type": "Microsoft.DataFactory/factories",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/data-factory-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Use managed virtual network",
+      "severity": "High",
+      "recommendation": "Set managed_virtual_network_enabled = true",
+      "check_properties": [
+        {
+          "property": "managed_virtual_network_enabled",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Additional Guidance: You can configure private endpoints in the Azure Data Factory Managed Virtual Network to connect to data stores privately. Data Factory doesn't provide the capability to configure Virtual Network service endpoints."
+    },
+    {
+      "id": "NS-3",
+      "category": "Network Security",
+      "title": "Use private endpoints",
+      "severity": "High",
+      "recommendation": "Configure private endpoints for Data Factory",
+      "check_properties": []
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity",
+      "severity": "High",
+      "recommendation": "Enable system-assigned managed identity (identity.type = SystemAssigned)",
+      "check_properties": [
+        {
+          "property": "identity[0].type",
+          "expected": "SystemAssigned",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Feature notes: Data Factory can natively authenticate to the Azure services and resources that support Azure AD authentication. Configuration Guidance: There is no current Microsoft guidance for this feature configuration. Please review and determine if your organization wants to configure this security feature."
+    },
+    {
+      "id": "DP-3",
+      "category": "Data Protection",
+      "title": "Encrypt with customer-managed keys",
+      "severity": "Medium",
+      "recommendation": "Configure customer-managed key encryption if required",
+      "check_properties": [],
+      "description": "Description: Service supports data in-transit encryption for data plane.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Security considerations for data movement in Azure Data Factory"
+    },
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Enable diagnostic logging",
+      "severity": "Medium",
+      "recommendation": "Enable diagnostic settings for monitoring pipeline runs",
+      "check_properties": [],
+      "description": "Description: Service produces resource logs that can provide enhanced service-specific metrics and logging. The customer can configure these resource logs and send them to their own data sink like a storage account or log analytics workspace.Learn more. Feature notes: Activity logs are available automatically. You can use activity logs to find errors when troubleshooting, or to monitor how users in your organization modified resources. Use Microsoft Defender for Cloud and Azure Policy to enable resource logs and log data collecting."
+    },
+    {
+      "id": "NS-4",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ]
+    }
+  ]
+}

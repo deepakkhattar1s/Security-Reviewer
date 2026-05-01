@@ -1,0 +1,22 @@
+{
+  "resource_type": "Microsoft.Network/privateEndpoints",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Place in correct subnet",
+      "severity": "High",
+      "recommendation": "Deploy private endpoints in a dedicated subnet with NSG",
+      "check_properties": []
+    },
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Configure private DNS zone",
+      "severity": "High",
+      "recommendation": "Integrate private endpoints with private DNS zones for name resolution",
+      "check_properties": []
+    }
+  ]
+}

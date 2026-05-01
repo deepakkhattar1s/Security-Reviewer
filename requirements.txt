@@ -1,0 +1,9 @@
+agent-framework
+agent-framework-foundry
+azure-identity
+python-dotenv
+python-hcl2
+mcp
+httpx
+beautifulsoup4
+streamlit

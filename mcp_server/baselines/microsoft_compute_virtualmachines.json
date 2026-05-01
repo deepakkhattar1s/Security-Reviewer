@@ -1,0 +1,48 @@
+{
+  "resource_type": "Microsoft.Compute/virtualMachines",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/virtual-machines-linux-security-baseline",
+  "controls": [
+    {
+      "id": "DP-4",
+      "category": "Data Protection",
+      "title": "Enable disk encryption",
+      "severity": "High",
+      "recommendation": "Use Azure Disk Encryption or encryption at host",
+      "check_properties": [],
+      "description": "Description: Data at-rest encryption using platform keys is supported, any customer content at rest is encrypted with these Microsoft managed keys.Learn more. Feature notes: By default, managed disks use platform-managed encryption keys. All managed disks, snapshots, images, and data written to existing managed disks are automatically encrypted-at-rest with platform-managed keys. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment."
+    },
+    {
+      "id": "ES-1",
+      "category": "Endpoint Security",
+      "title": "Use managed disks",
+      "severity": "High",
+      "recommendation": "Use managed disks instead of unmanaged disks",
+      "check_properties": [],
+      "description": "Description: Endpoint Detection and Response (EDR) feature such as Azure Defender for servers can be deployed into the endpoint.Learn more. Configuration Guidance: Azure Defender for servers (with Microsoft Defender for Endpoint integrated) provides EDR capability to prevent, detect, investigate, and respond to advanced threats. Use Microsoft Defender for Cloud to deploy Azure Defender for servers for your endpoint and integrate the alerts to your SIEM solution such as Azure Sentinel. Reference:Plan your Defender for Servers deployment"
+    },
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Avoid public IP on VMs",
+      "severity": "High",
+      "recommendation": "Do not assign public IP directly to VMs",
+      "check_properties": [],
+      "description": "Description: Service supports deployment into customer's private Virtual Network (VNet).Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Virtual networks and virtual machines in Azure"
+    },
+    {
+      "id": "IM-3",
+      "category": "Identity Management",
+      "title": "Disable password authentication (Linux)",
+      "severity": "Medium",
+      "recommendation": "Set disable_password_authentication = true for Linux VMs",
+      "check_properties": [
+        {
+          "property": "disable_password_authentication",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Data plane actions support authentication using managed identities.Learn more. Feature notes: Managed identity is traditionally leveraged by Linux VM to authenticate to other services. If the Linux VM supports Azure AD authentication then managed identity may be supported. Configuration Guidance: Use Azure managed identities instead of service principals when possible, which can authenticate to Azure services and resources that support Azure Active Directory (Azure AD) authentication. Managed identity credentials are fully managed, rotated, and protected by the platform, avoiding hard-coded credentials in source code or configuration files."
+    }
+  ]
+}

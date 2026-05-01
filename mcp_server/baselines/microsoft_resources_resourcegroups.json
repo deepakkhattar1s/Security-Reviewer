@@ -1,0 +1,22 @@
+{
+  "resource_type": "Microsoft.Resources/resourceGroups",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "AM-2",
+      "category": "Asset Management",
+      "title": "Apply resource locks",
+      "severity": "Medium",
+      "recommendation": "Apply CanNotDelete locks on production resource groups.",
+      "check_properties": []
+    },
+    {
+      "id": "AM-3",
+      "category": "Asset Management",
+      "title": "Use consistent tagging",
+      "severity": "Medium",
+      "recommendation": "Apply mandatory tags (environment, owner, cost-center) for governance.",
+      "check_properties": []
+    }
+  ]
+}

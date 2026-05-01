@@ -1,0 +1,5 @@
+{
+  "resource_type": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/postgresql-security-baseline",
+  "controls": []
+}

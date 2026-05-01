@@ -1,0 +1,30 @@
+{
+  "resource_type": "Microsoft.Network/networkSecurityGroups",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/network-security-groups-security-baseline",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Restrict inbound SSH access",
+      "severity": "High",
+      "recommendation": "Do not allow unrestricted SSH (port 22) from 0.0.0.0/0 or *",
+      "check_properties": []
+    },
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Restrict inbound RDP access",
+      "severity": "High",
+      "recommendation": "Do not allow unrestricted RDP (port 3389) from 0.0.0.0/0 or *",
+      "check_properties": []
+    },
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Enable NSG flow logs",
+      "severity": "Medium",
+      "recommendation": "Enable Network Watcher NSG flow logs",
+      "check_properties": []
+    }
+  ]
+}

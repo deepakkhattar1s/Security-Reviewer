@@ -1,0 +1,20 @@
+{
+  "resource_type": "Microsoft.Databricks/accessConnectors",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity",
+      "severity": "High",
+      "recommendation": "Enable system-assigned managed identity (identity.type = SystemAssigned).",
+      "check_properties": [
+        {
+          "property": "identity[0].type",
+          "expected": "SystemAssigned",
+          "check_type": "equals"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "resource_type": "Microsoft.KeyVault/vaults",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/key-vault-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Deploy private endpoints for Azure Key Vault to establish a private access point for the resources. Reference:Azure Key Vault Private Link"
+    },
+    {
+      "id": "DP-6",
+      "category": "Data Protection",
+      "title": "Enable soft delete",
+      "severity": "High",
+      "recommendation": "Set soft_delete_retention_days >= 7 (enabled by default)",
+      "check_properties": [
+        {
+          "property": "soft_delete_retention_days",
+          "expected": "7",
+          "check_type": "minimum"
+        }
+      ],
+      "description": "Description: The service supports Azure Key Vault integration for any customer keys, secrets, or certificates.Learn more. Configuration Guidance: Follow the Azure Key Vault best practices to securely manage your key lifecycle in key vault. This includes the key generation, distribution, storage, rotation, and revocation. Reference:Azure Key Vault key management"
+    },
+    {
+      "id": "DP-7",
+      "category": "Data Protection",
+      "title": "Enable purge protection",
+      "severity": "High",
+      "recommendation": "Set purge_protection_enabled = true",
+      "check_properties": [
+        {
+          "property": "purge_protection_enabled",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: The service supports Azure Key Vault integration for any customer certificates.Learn more. Configuration Guidance: Follow the Azure Key Vault best practice to securely manage your certificate lifecycle in the key vault. This includes the key creation/import, rotation, revocation, storage, and purge of the certificate. Reference:Azure Key Vault certificate management"
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use RBAC authorization",
+      "severity": "Medium",
+      "recommendation": "Set enable_rbac_authorization = true",
+      "check_properties": [
+        {
+          "property": "enable_rbac_authorization",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Azure Key Vault authentication"
+    }
+  ]
+}

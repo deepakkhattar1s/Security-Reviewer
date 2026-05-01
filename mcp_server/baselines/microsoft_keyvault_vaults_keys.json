@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.KeyVault/vaults/keys",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "DP-6",
+      "category": "Data Protection",
+      "title": "Set key expiration",
+      "severity": "Medium",
+      "recommendation": "Set expiration_date on keys to enforce rotation.",
+      "check_properties": []
+    }
+  ]
+}

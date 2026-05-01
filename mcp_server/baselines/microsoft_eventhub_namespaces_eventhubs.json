@@ -1,0 +1,28 @@
+{
+  "resource_type": "Microsoft.EventHub/namespaces/eventhubs",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "DP-4",
+      "category": "Data Protection",
+      "title": "Configure retention",
+      "severity": "Medium",
+      "recommendation": "Set message_retention >= 1 for data recovery.",
+      "check_properties": [
+        {
+          "property": "message_retention",
+          "expected": "1",
+          "check_type": "minimum"
+        }
+      ]
+    },
+    {
+      "id": "DP-5",
+      "category": "Data Protection",
+      "title": "Set partition count appropriately",
+      "severity": "Low",
+      "recommendation": "Set partition_count based on throughput needs; cannot be changed after creation.",
+      "check_properties": []
+    }
+  ]
+}

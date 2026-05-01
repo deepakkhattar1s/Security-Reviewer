@@ -1,0 +1,60 @@
+{
+  "resource_type": "Microsoft.Sql/servers",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-sql-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Deploy private endpoints for all Azure resources that support the Private Link feature, to establish a private access point for the resources. Reference:Azure Private Link for Azure SQL Database and Azure Synapse Analytics"
+    },
+    {
+      "id": "DP-3",
+      "category": "Data Protection",
+      "title": "Use minimum TLS 1.2",
+      "severity": "High",
+      "recommendation": "Set minimum_tls_version = 1.2",
+      "check_properties": [
+        {
+          "property": "minimum_tls_version",
+          "expected": "1.2",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service supports data in-transit encryption for data plane.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Minimal TLS version"
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Enable Azure AD admin",
+      "severity": "High",
+      "recommendation": "Configure azuread_administrator block",
+      "check_properties": [
+        {
+          "property": "azuread_administrator",
+          "expected": "true",
+          "check_type": "exists"
+        }
+      ],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Feature notes: Azure SQL Database supports multiple data-plane authentication mechanisms, one of which is AAD. Configuration Guidance: Use Azure Active Directory (Azure AD) as the default authentication method to control your data plane access."
+    },
+    {
+      "id": "LT-1",
+      "category": "Logging and Threat Detection",
+      "title": "Enable auditing",
+      "severity": "High",
+      "recommendation": "Enable extended_auditing_policy or Microsoft Defender for SQL",
+      "check_properties": [],
+      "description": "Description: Service has an offering-specific Microsoft Defender solution to monitor and alert on security issues.Learn more. Configuration Guidance: Microsoft Defender for Azure SQL helps you discover and mitigate potential database vulnerabilities and alerts you to anomalous activities that may be an indication of a threat to your databases. Reference:Overview of Microsoft Defender for Azure SQL"
+    }
+  ]
+}

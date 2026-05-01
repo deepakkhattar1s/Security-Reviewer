@@ -1,0 +1,65 @@
+{
+  "resource_type": "Microsoft.Databricks/workspaces",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-databricks-security-baseline",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Deploy in VNet (VNet injection)",
+      "severity": "High",
+      "recommendation": "Configure custom_parameters with virtual_network_id and private/public subnets",
+      "check_properties": [],
+      "description": "Description: Service supports deployment into customer's private Virtual Network (VNet).Learn more. Configuration Guidance: The default deployment of Azure Databricks is a fully managed service on Azure: all data plane resources, including a VNet that all clusters will be associated with, are deployed to a locked resource group. If you require network customization, however, you can deploy Azure Databricks data plane resources in your own virtual network (VNet injection), enabling you to implement custom network configurations. You can apply your own network security group (NSG) with custom rules to specific egress traffic restrictions. Reference:Databricks VNET Integration"
+    },
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false (No Public IP workspace)",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: This feature is not supported to secure this service. Description: Service supports disabling public network access either through using service-level IP ACL filtering rule (not NSG or Azure Firewall) or using a 'Disable Public Network Access' toggle switch.Learn more."
+    },
+    {
+      "id": "DP-3",
+      "category": "Data Protection",
+      "title": "Enable DBFS encryption with CMK",
+      "severity": "Medium",
+      "recommendation": "Configure customer-managed keys for DBFS root encryption",
+      "check_properties": [],
+      "description": "Description: Service supports data in-transit encryption for data plane.Learn more. Feature notes: By default, the data exchanged between worker nodes in a cluster is not encrypted. If your environment requires that data be encrypted at all times, you can create an init script that configures your clusters to encrypt traffic between worker nodes. Configuration Guidance: Enable secure transfer in services where there is a native data in transit encryption feature built in. Enforce HTTPS on any web applications and services and ensure TLS v1.2 or later is used. Legacy versions such as SSL 3.0, TLS v1.0 should be disabled. For remote management of Virtual Machines, use SSH (for Linux) or RDP/TLS (for Windows) instead of an unencrypted protocol."
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity for access connector",
+      "severity": "High",
+      "recommendation": "Use Databricks Access Connector with managed identity for Unity Catalog",
+      "check_properties": [],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment."
+    },
+    {
+      "id": "NS-3",
+      "category": "Network Security",
+      "title": "Use private endpoints",
+      "severity": "High",
+      "recommendation": "Configure private endpoints for browser auth and API",
+      "check_properties": []
+    },
+    {
+      "id": "PA-7",
+      "category": "Privileged Access",
+      "title": "Disable legacy DBFS",
+      "severity": "Medium",
+      "recommendation": "Disable legacy DBFS to prevent unmanaged storage access",
+      "check_properties": [],
+      "description": "Description: Azure Role-Based Access Control (Azure RBAC) can be used to managed access to service's data plane actions.Learn more. Feature notes: You can use Azure Databricks SCIM APIs to manage users in an Azure Databricks workspace and grant administrative privileges to designated users. How to use the SCIM APIs"
+    }
+  ]
+}

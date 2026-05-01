@@ -1,0 +1,45 @@
+{
+  "resource_type": "Microsoft.ContainerRegistry/registries",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/container-registry-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access",
+      "severity": "High",
+      "recommendation": "Set public_network_access_enabled = false",
+      "check_properties": [
+        {
+          "property": "public_network_access_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: Deploy private endpoints for all Azure resources that support the Private Link feature, to establish a private access point for the resources. Reference:Connect privately to an Azure container registry using Azure Private Link"
+    },
+    {
+      "id": "DP-5",
+      "category": "Data Protection",
+      "title": "Enable content trust",
+      "severity": "Medium",
+      "recommendation": "Enable content trust for image signing verification",
+      "check_properties": [],
+      "description": "Description: Data at-rest encryption using customer-managed keys is supported for customer content stored by the service.Learn more. Configuration Guidance: If required for regulatory compliance, define the use case and service scope where encryption using customer-managed keys are needed. Enable and implement data at rest encryption using customer-managed key for those services. Reference:Encrypt registry using a customer-managed key"
+    },
+    {
+      "id": "IM-3",
+      "category": "Identity Management",
+      "title": "Disable admin user",
+      "severity": "High",
+      "recommendation": "Set admin_enabled = false",
+      "check_properties": [
+        {
+          "property": "admin_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Data plane actions support authentication using managed identities.Learn more. Configuration Guidance: Use Azure managed identities instead of service principals when possible, which can authenticate to Azure services and resources that support Azure Active Directory (Azure AD) authentication. Managed identity credentials are fully managed, rotated, and protected by the platform, avoiding hard-coded credentials in source code or configuration files. Reference:Use an Azure managed identity to authenticate to an Azure container registry"
+    }
+  ]
+}

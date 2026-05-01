@@ -1,0 +1,32 @@
+{
+  "resource_type": "Microsoft.Network/virtualNetworks",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/virtual-network-security-baseline",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Associate NSG with subnets",
+      "severity": "High",
+      "recommendation": "Ensure all subnets have an associated Network Security Group",
+      "check_properties": [],
+      "description": "Description: Service network traffic respects Network Security Groups rule assignment on its subnets.Learn more. Configuration Guidance: No additional configurations are required as this is enabled on a default deployment. Reference:Restrict network access to resources"
+    },
+    {
+      "id": "NS-4",
+      "category": "Network Security",
+      "title": "Enable DDoS protection",
+      "severity": "Medium",
+      "recommendation": "Enable Azure DDoS Protection Standard on the VNet",
+      "check_properties": []
+    },
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Enable diagnostic logging",
+      "severity": "Medium",
+      "recommendation": "Enable diagnostic settings for the virtual network",
+      "check_properties": [],
+      "description": "Description: Service produces resource logs that can provide enhanced service-specific metrics and logging. The customer can configure these resource logs and send them to their own data sink like a storage account or log analytics workspace.Learn more. Configuration Guidance: Enable resource logs for the service. For example, Key Vault supports additional resource logs for actions that get a secret from a key vault or and Azure SQL has resource logs that track requests to a database. The content of resource logs varies by the Azure service and resource type."
+    }
+  ]
+}

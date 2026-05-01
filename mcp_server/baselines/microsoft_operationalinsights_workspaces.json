@@ -1,0 +1,59 @@
+{
+  "resource_type": "Microsoft.OperationalInsights/workspaces",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-monitor-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable public network access for ingestion",
+      "severity": "Medium",
+      "recommendation": "Set public_network_access_for_ingestion = Disabled",
+      "check_properties": [
+        {
+          "property": "internet_ingestion_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Configuration Guidance: With Azure Private Link, you can securely link Azure platform as a service (PaaS) resources to your virtual network by using private endpoints. Azure Monitor is a constellation of different interconnected services that work together to monitor your workloads. An Azure Monitor Private Link connects a private endpoint to a set of Azure Monitor resources, defining the boundaries of your monitoring network. That set is called an Azure Monitor Private Link Scope (AMPLS). Reference:Use Azure Private Link to connect networks to Azure Monitor"
+    },
+    {
+      "id": "NS-3",
+      "category": "Network Security",
+      "title": "Disable public network access for queries",
+      "severity": "Medium",
+      "recommendation": "Set public_network_access_for_query = Disabled",
+      "check_properties": [
+        {
+          "property": "internet_query_enabled",
+          "expected": "false",
+          "check_type": "equals"
+        }
+      ]
+    },
+    {
+      "id": "DP-5",
+      "category": "Data Protection",
+      "title": "Enable customer-managed key encryption",
+      "severity": "Medium",
+      "recommendation": "Configure CMK encryption for workspace data at rest",
+      "check_properties": [],
+      "description": "Description: Data at-rest encryption using customer-managed keys is supported for customer content stored by the service.Learn more. Feature notes: Azure Monitor data is data about the health of services and is not protected by Customer Lockbox by default. Only Logs can be protected by Lockbox, and only for dedicated clusters. Configuration Guidance: Azure Monitor data is intended for service health data only, and only Log Data stored in dedicated clusters allows the use of Customer Managed Keys for Data at Rest Encryption. If required for regulatory compliance, define the use case and service scope where encryption using customer-managed keys are needed. Enable and implement data at rest encryption using customer-managed key for those services."
+    },
+    {
+      "id": "LT-1",
+      "category": "Logging and Threat Detection",
+      "title": "Set adequate retention",
+      "severity": "Medium",
+      "recommendation": "Set retention_in_days >= 90 for compliance",
+      "check_properties": [
+        {
+          "property": "retention_in_days",
+          "expected": "90",
+          "check_type": "minimum"
+        }
+      ],
+      "description": "Description: Service has an offering-specific Microsoft Defender solution to monitor and alert on security issues.Learn more. Configuration Guidance: This feature is not supported to secure this service."
+    }
+  ]
+}

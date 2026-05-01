@@ -1,0 +1,30 @@
+{
+  "resource_type": "Microsoft.Authorization/roleAssignments",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "PA-1",
+      "category": "Privileged Access",
+      "title": "Use least-privilege roles",
+      "severity": "High",
+      "recommendation": "Assign the most restrictive built-in role needed. Avoid Owner and Contributor where possible.",
+      "check_properties": []
+    },
+    {
+      "id": "PA-2",
+      "category": "Privileged Access",
+      "title": "Avoid wildcard scope",
+      "severity": "High",
+      "recommendation": "Scope role assignments to specific resource groups or resources, not subscriptions.",
+      "check_properties": []
+    },
+    {
+      "id": "IM-2",
+      "category": "Identity Management",
+      "title": "Assign to groups not individuals",
+      "severity": "Medium",
+      "recommendation": "Use Azure AD groups for role assignments instead of individual service principals.",
+      "check_properties": []
+    }
+  ]
+}

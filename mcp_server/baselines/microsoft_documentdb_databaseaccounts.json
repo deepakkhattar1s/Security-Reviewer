@@ -1,0 +1,5 @@
+{
+  "resource_type": "Microsoft.DocumentDB/databaseAccounts",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/azure-cosmos-db-security-baseline",
+  "controls": []
+}

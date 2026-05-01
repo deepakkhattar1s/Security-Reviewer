@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Disable anonymous blob access",
+      "severity": "High",
+      "recommendation": "Set container_access_type = private. Never use blob or container level public access.",
+      "check_properties": []
+    }
+  ]
+}

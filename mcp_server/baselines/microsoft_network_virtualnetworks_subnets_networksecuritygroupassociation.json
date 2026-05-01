@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.Network/virtualNetworks/subnets/networkSecurityGroupAssociation",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Ensure NSG is associated",
+      "severity": "High",
+      "recommendation": "Every subnet must have an NSG associated for traffic filtering.",
+      "check_properties": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "resource_type": "Microsoft.Network/networkSecurityGroups/securityRules",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Avoid unrestricted inbound access",
+      "severity": "High",
+      "recommendation": "Do not use source_address_prefix = '*' or '0.0.0.0/0' for sensitive ports (22, 3389, 443).",
+      "check_properties": [
+        {
+          "property": "source_address_prefix",
+          "expected": "*",
+          "check_type": "not_equals"
+        }
+      ]
+    }
+  ]
+}

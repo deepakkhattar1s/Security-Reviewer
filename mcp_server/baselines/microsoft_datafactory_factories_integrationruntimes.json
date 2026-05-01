@@ -1,0 +1,20 @@
+{
+  "resource_type": "Microsoft.DataFactory/factories/integrationRuntimes",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Use VNet-integrated runtime",
+      "severity": "High",
+      "recommendation": "Set virtual_network_enabled = true for Azure-hosted integration runtimes.",
+      "check_properties": [
+        {
+          "property": "virtual_network_enabled",
+          "expected": "true",
+          "check_type": "equals"
+        }
+      ]
+    }
+  ]
+}

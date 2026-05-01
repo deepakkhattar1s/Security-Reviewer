@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.Network/virtualNetworks/subnets/routeTableAssociation",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Ensure route table is associated",
+      "severity": "Medium",
+      "recommendation": "Associate route tables with subnets to control traffic flow through NVAs or firewalls.",
+      "check_properties": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "resource_type": "Microsoft.Logic/workflows",
+  "source_url": "https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/logic-apps-security-baseline",
+  "controls": [
+    {
+      "id": "NS-2",
+      "category": "Network Security",
+      "title": "Restrict access",
+      "severity": "High",
+      "recommendation": "Configure access_control to restrict trigger and content access by IP",
+      "check_properties": [],
+      "description": "Description: Service native IP filtering capability for filtering network traffic (not to be confused with NSG or Azure Firewall).Learn more. Feature notes: For Logic Apps Standard, this is supported through App Services and Functions. Configuration Guidance: Deploy the Logic Apps Standard application into any of the Workflow Standard ASPs or ASE V3 based ASPs. Customers can configure VNET integration and private endpoints with both of the above suggested options."
+    },
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity",
+      "severity": "Medium",
+      "recommendation": "Enable managed identity for secure connections to other services",
+      "check_properties": [],
+      "description": "Description: Service supports using Azure AD authentication for data plane access.Learn more. Feature notes: The feature is supported in Logic Apps Consumption and Standard using different models as Logic Apps Standard model runs on top of App Services. For more information, please visit:ConsumptionandStandard."
+    },
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Enable diagnostic logging",
+      "severity": "Medium",
+      "recommendation": "Enable diagnostic settings for workflow run tracking",
+      "check_properties": [],
+      "description": "Description: Service produces resource logs that can provide enhanced service-specific metrics and logging. The customer can configure these resource logs and send them to their own data sink like a storage account or log analytics workspace.Learn more. Configuration Guidance: Enable resource logs for the service. For example, Key Vault supports additional resource logs for actions that get a secret from a key vault or and Azure SQL has resource logs that track requests to a database. The content of resource logs varies by the Azure service and resource type. Reference:Monitor and collect diagnostic data for workflows in Azure Logic Apps"
+    }
+  ]
+}

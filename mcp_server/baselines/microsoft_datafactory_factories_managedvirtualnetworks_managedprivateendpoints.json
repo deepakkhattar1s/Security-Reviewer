@@ -1,0 +1,14 @@
+{
+  "resource_type": "Microsoft.DataFactory/factories/managedVirtualNetworks/managedPrivateEndpoints",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "NS-1",
+      "category": "Network Security",
+      "title": "Approve private endpoints",
+      "severity": "High",
+      "recommendation": "Ensure managed private endpoints are approved on the target resource side.",
+      "check_properties": []
+    }
+  ]
+}

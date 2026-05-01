@@ -1,0 +1,22 @@
+{
+  "resource_type": "Microsoft.DataFactory/factories/linkedservices",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "IM-1",
+      "category": "Identity Management",
+      "title": "Use managed identity for auth",
+      "severity": "High",
+      "recommendation": "Use managed identity or Key Vault references instead of connection strings with embedded credentials.",
+      "check_properties": []
+    },
+    {
+      "id": "DP-2",
+      "category": "Data Protection",
+      "title": "Store secrets in Key Vault",
+      "severity": "High",
+      "recommendation": "Use Key Vault linked service for all credential references.",
+      "check_properties": []
+    }
+  ]
+}

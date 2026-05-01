@@ -1,0 +1,22 @@
+{
+  "resource_type": "Microsoft.Insights/diagnosticSettings",
+  "source_url": "",
+  "controls": [
+    {
+      "id": "LT-4",
+      "category": "Logging and Threat Detection",
+      "title": "Send to Log Analytics",
+      "severity": "High",
+      "recommendation": "Configure diagnostic settings to send logs to a Log Analytics workspace.",
+      "check_properties": []
+    },
+    {
+      "id": "LT-5",
+      "category": "Logging and Threat Detection",
+      "title": "Enable all log categories",
+      "severity": "Medium",
+      "recommendation": "Enable all relevant log categories (audit, operational, security).",
+      "check_properties": []
+    }
+  ]
+}
